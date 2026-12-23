@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Foulée</title>
+<meta name="description" content="Course à pied, étirements et salle de sport pour débuter sans se blesser.">
+<meta name="robots" content="noindex">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icone-180.png">
+<link rel="icon" type="image/png" href="icone-192.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Foulée">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#1564d6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0d3f8d" media="(prefers-color-scheme: dark)">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="tete sur"><div class="large">
+<a class="logo" href="#semaine">Foulée</a>
+<nav aria-label="Rubriques"><a href="#semaine">Semaine</a><a href="#exercices">Exercices</a><a href="#courir">Courir</a><a href="#etirer">Étirer</a><a href="#salle">Salle</a><a href="#proteger">Protéger</a></nav>
+<a class="moi" href="#profil">Mon profil</a>
+</div></header>
+
+<main>
+<aside id="installer" class="sur" hidden><div class="large"><p><b>Installe Foulée sur ton iPhone.</b> Dans Safari, touche Partager, puis « Sur l’écran d’accueil ». Crée ton profil ensuite, dans l’appli installée.</p><button class="txt2" id="plustard">Masquer</button></div></aside>
+<section data-vue="semaine">
+  <div class="sur virage"><div class="large hero">
+    <div class="pile" id="auj"><h1>Cours, étire-toi, découvre la salle. Sans te blesser.</h1></div>
+    <div class="pile"><div id="corps1"></div><p class="petit" id="legende" style="text-align:center;margin:auto">Touche un muscle pour voir ses exercices.</p></div>
+  </div></div>
+  <div class="couloirs sur"><div class="large" style="padding-block:32px 40px">
+    <h2 id="titresem" style="margin-bottom:16px">Ta semaine</h2><div id="lanes"></div></div></div>
+  <div class="bande"><div class="large deux">
+    <div class="pile"><h2 id="titreadapt">Adapté pour toi</h2><ul id="raisons"></ul></div>
+    <div class="pile"><h2>Tes séances faites</h2><div id="hist"></div></div>
+  </div></div>
+</section>
+
+<section data-vue="exercices" hidden><div class="biblio">
+  <div class="sur"><div><div id="corps2"></div><p class="petit" style="text-align:center;margin:10px auto 0">Touche une partie du corps.</p></div></div>
+  <div class="pile">
+    <h1 id="titrebib" style="font-size:clamp(38px,5vw,56px)">Que veux-tu travailler ?</h1>
+    <div class="trois"><div><label class="lab" for="muscle">Partie du corps</label><select class="champ" id="muscle"></select></div>
+    <div><label class="lab" for="cherche">Chercher un exercice</label><input class="champ" id="cherche" type="search" placeholder="presse, squat, mollet…"></div></div>
+    <div class="puces" id="cats" role="group" aria-label="Type d’exercice"></div>
+    <div class="ligne" style="justify-content:space-between"><p id="nb" class="petit" aria-live="polite"></p><button class="oter" id="figer" aria-pressed="false">Arrêter les animations</button></div>
+    <div class="grille" id="grille"></div>
+  </div>
+</div></section>
+
+<section data-vue="courir" hidden>
+  <div class="sur virage"><div class="large hero" id="prochaine"></div></div>
+  <div class="couloirs sur"><div class="large plan" style="padding-block:36px 44px">
+    <h2 style="margin-bottom:8px">De zéro à 30 minutes en 9 semaines</h2>
+    <p style="margin-bottom:18px">Trois courses par semaine au maximum, avec un jour entre deux. En rouge tu cours, en bleu pâle tu marches. Touche une ligne pour la voir ou la choisir.</p>
+    <div id="plan9"></div></div></div>
+  <div class="bande"><div class="large deux">
+    <div class="pile"><h2>La bonne allure : lente</h2><div id="allure" class="pile"></div></div>
+    <div class="pile"><h2>Ta technique</h2><ul>
+      <li><b>Petits pas.</b> Pose le pied sous ton corps, pas loin devant. Un pas plus court réduit la charge sur le genou.</li>
+      <li><b>Regard loin</b>, épaules basses, mains relâchées.</li>
+      <li><b>Bruit léger.</b> Si tes pas claquent, raccourcis encore la foulée.</li>
+      <li><b>Chaussures confortables</b> dès l’essai. C’est le confort qui compte, pas le modèle.</li>
+      <li><b>Sol varié et plat</b> pour commencer : parc, chemin, piste.</li></ul></div>
+    <div class="pile"><h2>Après le plan : la règle des 10 %</h2>
+      <p>Une étude sur 5 205 coureurs a montré que le risque de blessure monte quand une sortie dépasse de plus de 10 % la plus longue des 30 derniers jours.</p>
+      <div><label class="lab" for="maxkm">Ta plus longue sortie des 30 derniers jours (km)</label><input class="champ" id="maxkm" type="number" inputmode="decimal" min="0.5" max="60" step="0.1" value="5"></div>
+      <p aria-live="polite">Prochaine sortie : <b id="reskm"></b> au maximum.</p></div>
+    <div class="pile"><h2>Avec le téléphone</h2><p>Le chrono sonne à chaque changement et l’appli garde l’écran allumé pendant la séance. Désactive le mode silencieux pour entendre les sons. Si tu verrouilles le téléphone, ils s’arrêtent, mais le chrono retrouve la bonne étape quand tu le rallumes.</p><p>Si tu préfères courir sans téléphone, note les intervalles de la séance et utilise une montre.</p></div>
+  </div></div>
+</section>
+
+<section data-vue="etirer" hidden>
+  <div class="sur virage"><div class="large hero"><div class="pile"><h1>Gagne en souplesse, 30 secondes à la fois</h1><p>Avant de courir, bouge. Après, tiens tes étirements. Chaque routine enchaîne les photos et le chrono, côté gauche puis côté droit.</p><div class="ligne"><button class="btn clair" data-routine="apres">Démarrer l’après-course</button></div></div><div id="gifetir"></div></div></div>
+  <div class="bande"><div class="large"><div class="routines" id="routines"></div></div></div>
+  <div class="bande plage"><div class="large deux">
+    <div class="pile"><h2>Bien s’étirer</h2><ul>
+      <li>Muscles chauds : après la course, la salle ou une douche chaude.</li>
+      <li>Tiens 30 secondes, une à deux fois de chaque côté, sans à-coups.</li>
+      <li>La tension doit rester à 3 ou 4 sur 10. Une douleur vive veut dire stop.</li>
+      <li>Souffle lentement : c’est ce qui relâche le muscle.</li>
+      <li>Trois à cinq fois par semaine, les progrès se voient en un à deux mois.</li></ul></div>
+    <div class="pile"><h2>Ce que ça fait, et ne fait pas</h2><p>Les étirements tenus améliorent la souplesse. En revanche, les études ne montrent pas qu’ils évitent à eux seuls les blessures de course.</p><p>Ce qui te protège : progresser doucement, te renforcer deux fois par semaine, dormir, et t’échauffer en mouvement. C’est pour ça que ton programme combine les quatre.</p><a href="#exercices" data-cat="etirement">Voir tous les étirements en photos</a></div>
+  </div></div>
+</section>
+
+<section data-vue="salle" hidden>
+  <div class="sur virage"><div class="large hero"><div class="pile"><h1>Ta première fois à la salle</h1><p>Personne ne te regarde, et tout le monde a commencé un jour. Voici exactement quoi faire, de la porte à la douche.</p><div class="ligne"><button class="btn clair" data-seance="G">Voir ma première séance</button><a class="btn vide" href="#exercices" data-cat="machine">Toutes les machines</a></div></div><div id="gifsalle"></div></div></div>
+  <div class="bande"><div class="large deux">
+    <div class="pile"><h2>De la porte à la douche</h2><ol class="pas">
+      <li><b>1</b><strong>Prépare ton sac</strong><p>Baskets propres, serviette, gourde, cadenas, écouteurs. Mange léger une à deux heures avant.</p></li>
+      <li><b>2</b><strong>Dis que c’est ta première fois</strong><p>À l’accueil, demande une visite. Beaucoup de salles proposent une prise en main des machines. Va-y en heure creuse : fin de matinée ou début d’après-midi.</p></li>
+      <li><b>3</b><strong>Échauffe-toi 5 minutes</strong><p>Tapis en marche rapide ou vélo, puis quelques cercles de bras et montées de genou.</p></li>
+      <li><b>4</b><strong>Suis ta séance</strong><p>6 ou 7 exercices, 2 séries de 12. Environ 45 minutes. Repose-toi 90 secondes entre les séries.</p></li>
+      <li><b>5</b><strong>Termine en douceur</strong><p>Quelques étirements, bois, essuie ta machine. Des courbatures pendant deux jours sont normales. Une douleur dans l’articulation ne l’est pas.</p></li></ol></div>
+    <div class="pile"><h2>Régler n’importe quelle machine</h2><ol class="pas">
+      <li><b>1</b><strong>Lis l’étiquette</strong><p>Un dessin montre les muscles en couleur, la position de départ et celle d’arrivée.</p></li>
+      <li><b>2</b><strong>Trouve l’axe</strong><p>C’est le gros point de rotation, souvent marqué d’une pastille. Ton articulation (genou, coude) doit être en face.</p></li>
+      <li><b>3</b><strong>Règle le siège</strong><p>Tire la molette ou la manette, souvent jaune ou rouge, puis bouge le siège. Vérifie qu’il est bien reverrouillé.</p></li>
+      <li><b>4</b><strong>Place la goupille</strong><p>Enfonce-la à fond dans la pile de plaques, sous le poids voulu. Commence toujours trop léger.</p></li>
+      <li><b>5</b><strong>Teste à vide</strong><p>Cinq répétitions lentes. Si ça pince ou si tu glisses, change le réglage, pas ta posture.</p></li></ol><p id="notetaille"></p></div>
+  </div></div>
+  <div class="bande plage"><div class="large deux">
+    <div class="pile"><h2>Trouver ta charge</h2><p>Fais une série de 12, puis demande-toi : combien j’aurais pu en faire de plus, proprement ?</p>
+      <input type="range" id="reserve" min="0" max="8" value="3" aria-label="Répétitions en réserve"><p class="gros" id="resn">3</p><div class="avis" id="resavis" aria-live="polite"></div></div>
+    <div class="pile"><h2>Les mots de la salle</h2><dl>
+      <div><dt>Répétition</dt><dd>Un mouvement complet, aller et retour.</dd></div>
+      <div><dt>Série</dt><dd>Un groupe de répétitions sans pause. « 2 × 12 » veut dire 2 séries de 12.</dd></div>
+      <div><dt>Répétitions en réserve</dt><dd>Celles que tu pouvais encore faire. Garde-en 2 à 4 : tu progresses autant, avec moins de risque.</dd></div>
+      <div><dt>Poulie</dt><dd>Un câble avec une poignée. Tu changes la hauteur et l’accessoire.</dd></div>
+      <div><dt>Charge libre</dt><dd>Haltères et barres. Rien ne guide le geste : commence par les machines.</dd></div>
+      <div><dt>Tu tournes ?</dt><dd>Quelqu’un te propose de partager la machine pendant tes repos. Tu peux dire oui, ou « il me reste 2 séries ».</dd></div></dl></div>
+  </div></div>
+  <div class="bande"><div class="large pile g"><div class="pile"><h2>Commence par ces 8 machines</h2><p>À elles seules, elles font travailler tout le corps. Touche une photo pour le réglage et le geste.</p></div><div class="grille" id="huit"></div>
+    <div class="pile"><h2>Les règles non écrites</h2><ul><li>Pose ta serviette sur le banc et essuie après toi.</li><li>Range les haltères et les poids.</li><li>Ne reste pas sur la machine avec ton téléphone pendant un long repos.</li><li>Ne passe pas juste devant quelqu’un qui soulève.</li><li>Tu as le droit de demander de l’aide au coach. C’est son travail.</li></ul></div></div></div>
+</section>
+
+<section data-vue="proteger" hidden>
+  <div class="sur virage"><div class="large hero"><div class="pile"><h1>Ça fait mal : je continue ou j’arrête ?</h1><p>Note ta douleur de 0 à 10. Un muscle qui chauffe ne compte pas : on parle d’une articulation, d’un tendon ou d’un point précis.</p>
+    <input type="range" id="mal" min="0" max="10" value="2" aria-label="Douleur de 0 à 10"></div>
+    <div class="pile"><p class="gros"><span id="maln">2</span><span style="font-size:.45em"> sur 10</span></p><div class="avis" id="malavis" aria-live="polite" style="box-shadow:inset 0 0 0 3px #fff"></div></div></div></div>
+  <div class="bande"><div class="large pile g"><div class="pile"><h2>Articulation par articulation</h2><div class="puces" id="zones" role="group" aria-label="Articulation"></div></div><div id="zone" class="pile g"></div></div></div>
+  <div class="bande plage"><div class="large deux">
+    <div class="pile"><h2>Arrête-toi tout de suite si</h2><ul>
+      <li><b>Douleur dans la poitrine, malaise, essoufflement anormal :</b> appelle le 112 (ou le 15 en France).</li>
+      <li>Articulation qui gonfle, se bloque ou se dérobe.</li><li>Craquement suivi d’une douleur vive.</li><li>Impossible de poser le pied ou de faire quatre pas.</li>
+      <li>Fourmis, perte de force ou de sensibilité dans un bras ou une jambe.</li><li>Mollet gonflé, rouge et chaud.</li></ul><p>Pour tout sauf le premier point : repos, et un médecin rapidement.</p></div>
+    <div class="pile"><h2>Ce qui te protège vraiment</h2><ul>
+      <li><b>Progresse lentement.</b> Le cœur s’adapte en semaines, les tendons en mois.</li>
+      <li><b>Renforce-toi deux fois par semaine.</b> Chaque grand groupe musculaire, sans chercher l’épuisement.</li>
+      <li><b>Laisse un jour entre deux courses.</b></li><li><b>Dors.</b> C’est là que les tissus se réparent.</li>
+      <li><b>Bouge un peu tous les jours.</b> Le cartilage se nourrit du mouvement.</li><li><b>Après deux semaines d’arrêt,</b> reprends une semaine en arrière.</li></ul></div>
+  </div></div>
+</section>
+
+<section data-vue="profil" hidden>
+  <div class="bande"><div class="large" style="max-width:860px"><form id="form" class="pile g" novalidate>
+    <div class="pile"><h1>Parle-moi de toi</h1><p>Tes réponses restent sur cet appareil, dans l’appli. Rien n’est envoyé.</p></div>
+    <fieldset><legend class="t">Ton corps</legend><div class="trois">
+      <div><label class="lab" for="age">Âge</label><input class="champ" id="age" type="number" inputmode="numeric" min="10" max="100" placeholder="ans"></div>
+      <div><label class="lab" for="taille">Taille (cm)</label><input class="champ" id="taille" type="number" inputmode="numeric" min="120" max="230" placeholder="cm"></div>
+      <div><label class="lab" for="poids">Poids (kg)</label><input class="champ" id="poids" type="number" inputmode="decimal" min="30" max="250" step="0.5" placeholder="kg"></div>
+      <div><label class="lab" for="sexe">Sexe</label><select class="champ" id="sexe"><option value="">Je ne précise pas</option><option value="f">Femme</option><option value="h">Homme</option></select></div></div>
+      <p class="petit" style="margin-top:8px">Le sexe sert seulement à estimer tes premières charges. Sans réponse, on part au plus léger.</p></fieldset>
+    <fieldset><legend class="t">Ton niveau</legend><div class="deux">
+      <div><label class="lab" for="course">Courir sans t’arrêter</label><select class="champ" id="course"><option value="0">Je ne cours pas encore</option><option value="1">Je tiens environ 5 minutes</option><option value="2">Je tiens 20 minutes ou plus</option></select></div>
+      <div><label class="lab" for="salle">Salle de sport</label><select class="champ" id="salle"><option value="0">Jamais mis les pieds</option><option value="1">Quelques séances</option><option value="2">J’y vais régulièrement</option></select></div>
+      <div><label class="lab" for="but">Ta priorité</label><select class="champ" id="but"><option value="course">Courir plus longtemps</option><option value="souple">Devenir plus souple</option><option value="muscle">Prendre du muscle</option><option value="sante">Être en forme, sans plus</option></select></div>
+      <div><label class="lab" for="acces">Accès à une salle</label><select class="champ" id="acces"><option value="1">Oui, ou bientôt</option><option value="0">Non, je fais tout à la maison</option></select></div></div></fieldset>
+    <fieldset><legend class="t">Tes jours de sport</legend><div class="choix" id="jours"></div><p class="petit" style="margin-top:8px">3 ou 4 jours suffisent largement pour débuter.</p></fieldset>
+    <fieldset><legend class="t">Où as-tu mal en ce moment ?</legend><div class="choix" id="doul"></div><p class="petit" style="margin-top:8px">Coche seulement une douleur au-dessus de 3 sur 10. Les exercices qui chargent cette zone seront remplacés.</p></fieldset>
+    <fieldset><legend class="t">Ta santé : coche ce qui te concerne</legend><div class="choix col" id="sante"></div>
+      <div id="feuvert" class="pile" style="margin-top:14px" hidden><p><b>Parles-en à un médecin avant de commencer.</b> Le programme s’ouvrira quand tu auras son accord.</p><div class="choix"><label><input type="checkbox" id="feu"> Mon médecin est d’accord</label></div></div></fieldset>
+    <div class="pile"><p class="err" id="err" role="alert"></p><div class="ligne"><button class="btn" id="envoi">Créer mon programme</button></div></div>
+  </form></div></div>
+  <div class="bande plage"><div class="large pile" style="max-width:860px"><h2>Changer d’appareil</h2><p>Copie ta sauvegarde ici, puis colle-la sur l’autre appareil et touche Restaurer.</p>
+    <label class="lab" for="sauv">Sauvegarde</label><textarea class="champ" id="sauv" rows="3" spellcheck="false"></textarea>
+    <div class="ligne"><button class="btn" id="copier">Copier ma sauvegarde</button><button class="btn vide" id="restaurer">Restaurer</button><button class="oter" id="effacer">Tout effacer</button></div><p id="msgsauv" aria-live="polite"></p></div></div>
+</section>
+</main>
+
+<footer><div class="large pile"><p>Conseils généraux pour débuter. Ils ne remplacent pas un médecin ni un kiné.</p>
+<p>Sources : plan de course <a href="https://www.nhs.uk/better-health/get-active/get-running-with-couch-to-5k/couch-to-5k-running-plan">NHS Couch to 5K</a> ; renforcement <a href="https://acsm.org/resistance-training-guidelines-update-2026/">ACSM 2026</a> ; règle des 10 % <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12421110">BJSM 2025</a> ; étirements <a href="https://pubmed.ncbi.nlm.nih.gov/18785063/">revue 2008</a> et <a href="https://bjsm.bmj.com/content/early/2019/11/06/bjsports-2019-101169">BJSM 2019</a>. Photos : <a href="https://github.com/yuhonas/free-exercise-db">free-exercise-db</a>, domaine public. Carte du corps : <a href="https://github.com/Josep1992/react-muscle-map">react-muscle-map</a>, domaine public.</p></div></footer>
+
+<nav class="bas" aria-label="Rubriques">
+<a href="#semaine"><svg viewBox="0 0 24 24"><path d="M4 6h16v14H4zM4 11h16M8 3v4M16 3v4"/></svg>Semaine</a>
+<a href="#exercices"><svg viewBox="0 0 24 24"><circle cx="12" cy="4.5" r="2.5"/><path d="M5 10h14M12 10v6M12 16l-4 6M12 16l4 6"/></svg>Exercices</a>
+<a href="#courir"><svg viewBox="0 0 24 24"><circle cx="15" cy="4" r="2"/><path d="M6 10l4-3 4 2-3 5 4 3v5M11 14l-3 4H4M14 9l2 3h4"/></svg>Courir</a>
+<a href="#etirer"><svg viewBox="0 0 24 24"><circle cx="6" cy="7" r="2"/><path d="M6 11l1 7h14M7 12l9 3"/></svg>Étirer</a>
+<a href="#salle"><svg viewBox="0 0 24 24"><path d="M7 7v10M4 9v6M17 7v10M20 9v6M7 12h10"/></svg>Salle</a>
+<a href="#proteger"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6zM9 12l2 2 4-4"/></svg>Protéger</a>
+</nav>
+<dialog id="fiche" aria-label="Détail"></dialog>
+<dialog id="lecteur" class="sur" aria-label="Séance guidée"></dialog>
+<script src="corps.js"></script>
+<script src="exos.js"></script>
+<script src="app.js"></script>
+<script src="installe.js"></script>
+</body>
+</html>
